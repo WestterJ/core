@@ -1,0 +1,152 @@
+/* Base comum — componentes. Requer tokens.css. Prefixo c- para não colidir com o CSS dos apps. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.c-body {
+  margin: 0; font-family: var(--font); font-size: var(--fs-md); line-height: var(--lh);
+  color: var(--ink); background: var(--bg); overflow-x: hidden;
+}
+.c-icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+
+/* ---------- Botões ---------- */
+.c-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: var(--tap); padding: 0 var(--sp-4); border-radius: var(--r-md);
+  border: 1px solid transparent; font: 600 var(--fs-sm)/1 var(--font); cursor: pointer;
+  text-decoration: none; transition: background .15s, border-color .15s, color .15s;
+}
+.c-btn:disabled { opacity: .55; cursor: not-allowed; }
+.c-btn--primary { background: var(--accent); color: var(--on-accent); }
+.c-btn--primary:hover:not(:disabled) { background: var(--accent-strong); }
+.c-btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.c-btn--secondary:hover:not(:disabled) { background: var(--surface-2); }
+.c-btn--ghost { background: transparent; color: var(--accent-ink); }
+.c-btn--ghost:hover:not(:disabled) { background: var(--accent-soft); }
+.c-btn--danger { background: var(--danger); color: #fff; }
+.c-btn--block { width: 100%; }
+.c-btn--icon { width: var(--tap); padding: 0; }
+.c-btn.is-loading { pointer-events: none; }
+.c-btn.is-loading::after {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: c-spin .7s linear infinite;
+}
+@keyframes c-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Campos ---------- */
+.c-field { display: grid; gap: 6px; margin-bottom: var(--sp-3); }
+.c-label { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); }
+.c-input, .c-select, .c-textarea {
+  width: 100%; min-height: var(--tap); padding: 10px 12px; border-radius: var(--r-md);
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font: 400 var(--fs-md)/1.3 var(--font);
+}
+.c-input::placeholder, .c-textarea::placeholder { color: var(--ink-3); }
+.c-input:focus, .c-select:focus, .c-textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus); }
+.c-help { font-size: var(--fs-xs); color: var(--ink-3); }
+.c-field.is-error .c-input { border-color: var(--danger); }
+.c-field.is-error .c-help { color: var(--danger-ink); }
+
+/* ---------- Cartões, avisos, selos ---------- */
+.c-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: var(--sp-4); }
+.c-card__title { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); font-weight: 700; }
+.c-note { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); color: var(--ink-2); font-size: var(--fs-sm); }
+.c-note--ok { background: var(--ok-soft); color: var(--ok-ink); }
+.c-note--warn { background: var(--warn-soft); color: var(--warn-ink); }
+.c-note--danger { background: var(--danger-soft); color: var(--danger-ink); }
+.c-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-full); font-size: var(--fs-xs); font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); }
+.c-badge--muted { background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line); }
+
+/* ---------- Marca do app (ícone + nome) ---------- */
+.c-mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.c-mark .c-icon { width: 24px; height: 24px; }
+
+/* ---------- Login ---------- */
+.c-login { min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-5) var(--sp-4); }
+.c-login__card { width: min(100%, 420px); background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-2); overflow: hidden; border: 1px solid var(--line); }
+.c-login__head { background: var(--brand-bg); color: var(--brand-ink); padding: var(--sp-5); border-bottom: 4px solid var(--accent); position: relative; }
+.c-login__head::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 64px; height: 4px; background: var(--brand-stripe); }
+.c-login__title { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; }
+.c-login__sub { margin: 0; font-size: var(--fs-sm); opacity: .85; }
+.c-login__body { padding: var(--sp-5); }
+.c-login__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-2); }
+.c-login__or { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) 0; color: var(--ink-3); font-size: var(--fs-xs); }
+.c-login__or::before, .c-login__or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.c-login__msg { margin-top: var(--sp-3); }
+.c-login__msg:empty { display: none; }
+
+/* ---------- Estrutura do app: menu lateral + topo + barra inferior ---------- */
+.c-shell { min-height: 100dvh; display: grid; grid-template-columns: var(--sidebar-w) 1fr; }
+.c-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--brand-bg); color: #dbe6f3; padding: var(--sp-4) var(--sp-3); }
+.c-sidebar__brand { display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-2) var(--sp-4); border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: var(--sp-3); color: #fff; }
+.c-sidebar__name { font-weight: 700; line-height: 1.2; }
+.c-sidebar__ver { font-size: var(--fs-xs); opacity: .65; }
+.c-nav { display: grid; gap: 2px; }
+.c-nav__item { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-md); color: inherit; text-decoration: none; font-size: var(--fs-sm); font-weight: 500; border: 0; background: none; cursor: pointer; text-align: left; width: 100%; font-family: inherit; }
+.c-nav__item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.c-nav__item[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 3px 0 0 var(--brand-stripe); }
+.c-sidebar__foot { margin-top: auto; display: grid; gap: 2px; padding-top: var(--sp-3); border-top: 1px solid rgba(255,255,255,.1); }
+.c-main { min-width: 0; display: flex; flex-direction: column; }
+.c-topbar { position: sticky; top: 0; z-index: 5; height: var(--topbar-h); display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-5); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.c-topbar__title { margin: 0; font-size: var(--fs-lg); font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-content { padding: var(--sp-5); display: grid; gap: var(--sp-4); max-width: 1200px; width: 100%; }
+.c-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.c-stat__label { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.c-stat__value { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; margin-top: 4px; }
+.c-bottomnav { display: none; }
+.c-fab { display: none; }
+
+@media (max-width: 900px) {
+  .c-shell { grid-template-columns: 1fr; }
+  .c-sidebar { display: none; }
+  .c-topbar { padding: 0 var(--sp-4); padding-top: env(safe-area-inset-top); height: calc(var(--topbar-h) + env(safe-area-inset-top)); }
+  .c-content { padding: var(--sp-4); padding-bottom: calc(var(--bottomnav-h) + var(--sp-6) + env(safe-area-inset-bottom)); }
+  .c-bottomnav {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; inset: auto 0 0 0; z-index: 10;
+    height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,32,56,.06);
+  }
+  .c-bottomnav__item { display: grid; place-items: center; align-content: center; gap: 2px; border: 0; background: none; color: var(--ink-3); font: 600 11px/1 var(--font); cursor: pointer; text-decoration: none; }
+  .c-bottomnav__item[aria-current="page"] { color: var(--accent-ink); }
+  .c-bottomnav__item[aria-current="page"] .c-icon { background: var(--accent-soft); border-radius: var(--r-full); padding: 4px 14px; width: 52px; height: 28px; }
+  .c-fab { display: grid; place-items: center; position: fixed; right: var(--sp-4); bottom: calc(var(--bottomnav-h) + var(--sp-4) + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: var(--r-lg); border: 0; background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-2); z-index: 11; cursor: pointer; }
+}
+
+/* ---------- Tabela que vira cartões no celular ---------- */
+.c-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.c-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.c-table th { text-align: left; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); background: var(--surface-2); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.c-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.c-table tr:last-child td { border-bottom: 0; }
+.c-num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .c-table--cards thead { display: none; }
+  .c-table--cards, .c-table--cards tbody, .c-table--cards tr, .c-table--cards td { display: block; }
+  .c-table--cards tr { padding: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .c-table--cards td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: var(--sp-3); text-align: right; }
+  .c-table--cards td::before { content: attr(data-label); color: var(--ink-3); font-size: var(--fs-xs); font-weight: 600; text-align: left; }
+}
+
+/* ---------- Aviso rápido (toast) ---------- */
+.c-toasts { position: fixed; z-index: 100; left: 50%; transform: translateX(-50%); bottom: calc(var(--sp-5) + env(safe-area-inset-bottom)); display: grid; gap: var(--sp-2); width: min(92vw, 420px); pointer-events: none; }
+@media (max-width: 900px) { .c-toasts { bottom: calc(var(--bottomnav-h) + var(--sp-4) + env(safe-area-inset-bottom)); } }
+.c-toast { pointer-events: auto; display: flex; align-items: center; gap: var(--sp-3); padding: 12px 14px; border-radius: var(--r-md); background: var(--navy-900); color: #fff; box-shadow: var(--shadow-2); font-size: var(--fs-sm); animation: c-up .2s ease-out; }
+.c-toast--ok .c-icon { color: #4ade80; }
+.c-toast--danger .c-icon { color: #f87171; }
+.c-toast--warn .c-icon { color: var(--gold-400); }
+@keyframes c-up { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Modal (usa <dialog>) ---------- */
+.c-modal { border: 0; padding: 0; border-radius: var(--r-lg); width: min(94vw, 480px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
+.c-modal::backdrop { background: rgba(8, 15, 28, .55); }
+.c-modal__head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
+.c-modal__title { margin: 0; font-size: var(--fs-lg); font-weight: 700; flex: 1; }
+.c-modal__body { padding: var(--sp-5); color: var(--ink-2); }
+.c-modal__foot { display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5) var(--sp-5); }
+@media (max-width: 600px) {
+  .c-modal { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .c-sidebar, .c-bottomnav, .c-topbar, .c-fab, .c-toasts { display: none !important; } .c-shell { display: block; } }

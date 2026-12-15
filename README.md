@@ -1,0 +1,30 @@
+# core — base comum dos apps
+
+Uma só base visual e de código para Diário (nutri-bio), Estudos, MediControl, Compras, Planner e Minha Central.
+Publicada no GitHub Pages em `https://westterj.github.io/core/`; cada app carrega daqui.
+
+## Arquivos
+- `css/tokens.css` — cores da família (marinho #003a70 + dourado #ffc20e), destaque de cada app, tema claro/escuro, fonte, espaços.
+- `css/components.css` — botões, campos, cartões, avisos, login, menu lateral, barra inferior, tabela que vira cartões, toast e modal. Classes com prefixo `c-`.
+- `js/icons.js` — ícones SVG em linha (`CoreIcons.icon('home')`).
+- `js/core.js` — Supabase (configuração única), login pronto, `Core.esc`/`Core.html` (proteção de HTML), `Core.toast`, `Core.confirm`, tema e service worker.
+- `demo/index.html` — vitrine de todos os apps.
+
+## Como um app usa
+```html
+<html lang="pt-BR" data-app="nutri">
+<link rel="stylesheet" href="https://westterj.github.io/core/css/tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://westterj.github.io/core/css/components.css?v=1.0.0">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://westterj.github.io/core/js/icons.js?v=1.0.0"></script>
+<script src="https://westterj.github.io/core/js/core.js?v=1.0.0"></script>
+<script>
+  Core.init({ app: 'nutri', name: 'Diário Nutricional', icon: 'leaf', mount: '#app',
+              onSession: user => iniciarApp(user) });
+</script>
+```
+Destaques: `nutri` verde, `estudos` azul, `medi` verde-azulado, `compras` laranja, `planner` roxo, `central` dourado escuro.
+
+## Versões
+Mudou a base? Suba a versão no `?v=` dos apps e anote aqui.
+- 1.0.0 — primeira versão (fase 2 do plano).

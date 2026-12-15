@@ -1,0 +1,108 @@
+/* Base comum dos apps — tokens (cores, tipografia, espaços).
+   Uso: <html data-app="nutri|estudos|medi|compras|planner|central" data-theme="light|dark|auto">
+   Família: marinho #003a70 + dourado #ffc20e. Cada app só troca o destaque (--accent). */
+
+:root {
+  /* Família */
+  --navy-900: #001f3d;
+  --navy-800: #002b54;
+  --navy-700: #003a70;
+  --gold-400: #ffc20e;
+  --gold-200: #ffe7a3;
+
+  /* Neutros (claro) */
+  --bg: #f1f4f8;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --line: #dbe2ec;
+  --line-strong: #c3cddb;
+  --ink: #142233;
+  --ink-2: #44546a;
+  --ink-3: #6b7a90;
+
+  /* Estados */
+  --ok: #15803d;
+  --ok-soft: #e6f4ea;
+  --warn: #b45309;
+  --warn-soft: #fff4e0;
+  --danger: #b91c1c;
+  --danger-soft: #fdeaea;
+  --info: #0a5cad;
+  --info-soft: #e7f0fb;
+  --ok-ink: #116632;
+  --warn-ink: #8a4006;
+  --danger-ink: #991b1b;
+
+  /* Destaque padrão (sobrescrito por app) */
+  --accent: #0a5cad;
+  --accent-strong: #084a8c;
+  --accent-soft: #e7f0fb;
+  --on-accent: #ffffff;
+  --accent-ink: var(--accent-strong); /* texto/ícone no destaque sobre fundo claro */
+
+  /* Cabeçalho da família */
+  --brand-bg: var(--navy-700);
+  --brand-ink: #ffffff;
+  --brand-stripe: var(--gold-400);
+
+  /* Tipografia */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --lh: 1.5;
+
+  /* Forma e espaço */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-full: 999px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --tap: 44px;
+  --shadow-1: 0 1px 2px rgba(16, 32, 56, .06), 0 1px 3px rgba(16, 32, 56, .08);
+  --shadow-2: 0 10px 30px rgba(16, 32, 56, .12);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+  --bottomnav-h: 64px;
+}
+
+/* Destaques por app (texto branco sobre o destaque com contraste AA) */
+[data-app="nutri"]   { --accent: #15803d; --accent-strong: #116632; --accent-soft: #e6f4ea; }
+[data-app="estudos"] { --accent: #0a5cad; --accent-strong: #084a8c; --accent-soft: #e7f0fb; }
+[data-app="medi"]    { --accent: #0f766e; --accent-strong: #0b5c56; --accent-soft: #e3f4f2; }
+[data-app="compras"] { --accent: #c2410c; --accent-strong: #9a330a; --accent-soft: #fdeee6; }
+[data-app="planner"] { --accent: #6d28d9; --accent-strong: #5821b0; --accent-soft: #f0e9fc; }
+[data-app="central"] { --accent: #8a6514; --accent-strong: #6e500f; --accent-soft: #f8f0dc; }
+
+/* Tema escuro: automático pelo sistema ou forçado com data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1220; --surface: #121b2c; --surface-2: #172236; --line: #26334a; --line-strong: #34445f;
+    --ink: #e6edf6; --ink-2: #b4c0d0; --ink-3: #8696ad;
+    --ok-soft: #0f2a1b; --warn-soft: #2d2010; --danger-soft: #2e1414; --info-soft: #0f2238;
+    --ok-ink: #6ee7a0; --warn-ink: #fcd34d; --danger-ink: #fca5a5;
+    --accent-soft: color-mix(in srgb, var(--accent) 22%, #121b2c);
+    --accent-ink: color-mix(in srgb, var(--accent) 55%, #ffffff);
+    --brand-bg: var(--navy-900);
+    --shadow-1: 0 1px 2px rgba(0,0,0,.4); --shadow-2: 0 10px 30px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1220; --surface: #121b2c; --surface-2: #172236; --line: #26334a; --line-strong: #34445f;
+  --ink: #e6edf6; --ink-2: #b4c0d0; --ink-3: #8696ad;
+  --ok-soft: #0f2a1b; --warn-soft: #2d2010; --danger-soft: #2e1414; --info-soft: #0f2238;
+  --ok-ink: #6ee7a0; --warn-ink: #fcd34d; --danger-ink: #fca5a5;
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, #121b2c);
+  --accent-ink: color-mix(in srgb, var(--accent) 55%, #ffffff);
+  --brand-bg: var(--navy-900);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.4); --shadow-2: 0 10px 30px rgba(0,0,0,.5);
+}

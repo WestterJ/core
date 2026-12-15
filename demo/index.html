@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR" data-app="nutri">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#003a70">
+<title>Base comum dos apps — vitrine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<style data-demo>
+  .v-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .v-bar h1 { font-size: 15px; margin: 0 8px 0 0; }
+  .v-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+  .v-seg button { border: 0; background: var(--surface); color: var(--ink-2); font: 600 13px/1 var(--font); padding: 10px 12px; cursor: pointer; min-height: 38px; }
+  .v-seg button + button { border-left: 1px solid var(--line); }
+  .v-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .v-stage { padding: 24px 20px 48px; display: grid; gap: 24px; }
+  .v-row { display: grid; gap: 24px; grid-template-columns: 420px 1fr; align-items: start; }
+  .v-cap { font-size: 12px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 8px; }
+  .v-frame { border: 1px solid var(--line-strong); border-radius: 18px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow-1); position: relative; }
+  .v-frame .c-login { min-height: auto; padding: 28px 16px; }
+  .v-frame .c-shell, .v-frame .c-sidebar { min-height: 0; height: auto; }
+  .v-frame .c-sidebar { position: static; min-height: 640px; }
+  .v-phone { width: 392px; }
+  .v-note { color: var(--ink-2); font-size: 14px; max-width: 900px; margin: 0; }
+  @media (max-width: 1100px) { .v-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="c-body">
+<div class="v-bar">
+  <h1>Base comum — vitrine</h1>
+  <div class="v-seg" id="apps" role="group" aria-label="App"></div>
+  <div class="v-seg" role="group" aria-label="Tema">
+    <button type="button" data-theme="light" aria-pressed="true">Claro</button>
+    <button type="button" data-theme="dark" aria-pressed="false">Escuro</button>
+  </div>
+  <div class="v-seg" role="group" aria-label="Tela">
+    <button type="button" data-view="desk" aria-pressed="true">Computador</button>
+    <button type="button" data-view="phone" aria-pressed="false">Celular</button>
+  </div>
+</div>
+
+<div class="v-stage">
+  <p class="v-note">Mesma estrutura para todos os apps: cabeçalho marinho com o traço dourado da família, e só a <b>cor de destaque</b> muda por app (botões, ícone, item ativo). Fonte Inter, ícones em linha, tema claro e escuro. Os dados abaixo são de exemplo.</p>
+  <div class="v-row">
+    <div>
+      <p class="v-cap">Login</p>
+      <div class="v-frame" id="login"></div>
+    </div>
+    <div>
+      <p class="v-cap">Tela interna</p>
+      <div class="v-frame" id="shell"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/icons.js"></script>
+<script>
+(function () {
+  const I = (n, c) => CoreIcons.icon(n, c);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const APPS = {
+    nutri:   { label: 'Diário', name: 'Diário Nutricional', icon: 'leaf', ver: 'V62', sub: 'Entre para acessar seus registros com segurança.',
+               nav: [['home', 'Início'], ['list', 'Diário'], ['dumbbell', 'Treinos'], ['calendar', 'Cardápio'], ['chart', 'Relatório']],
+               stats: [['Calorias hoje', '1.640 kcal'], ['Score médio', '8,2'], ['Refeições', '3 de 4']],
+               rows: [['12/12', 'Almoço', 'Arroz, feijão, frango', '620'], ['12/12', 'Café', 'Ovos e pão integral', '410'], ['11/12', 'Jantar', 'Sopa de legumes', '380']],
+               cols: ['Data', 'Refeição', 'Descrição', 'kcal'] },
+    estudos: { label: 'Estudos', name: 'Planejador de Estudos', icon: 'book', ver: 'V10.39', sub: 'Entre para acessar seu cronograma, edital e histórico.',
+               nav: [['home', 'Início'], ['clock', 'Registro'], ['list', 'Edital'], ['calendar', 'Datas'], ['chart', 'Estatísticas']],
+               stats: [['Horas na semana', '11h40'], ['Revisões pendentes', '6'], ['Próxima prova', '23 dias']],
+               rows: [['12/12', 'Direito Adm.', 'Licitações', '1h30'], ['12/12', 'Português', 'Crase', '0h50'], ['11/12', 'Raciocínio', 'Lógica', '1h10']],
+               cols: ['Data', 'Disciplina', 'Tópico', 'Tempo'] },
+    medi:    { label: 'MediControl', name: 'MediControl', icon: 'pill', ver: 'v3.3.0', sub: 'Medicamentos, rotinas e histórico de tratamentos.',
+               nav: [['home', 'Início'], ['pill', 'Remédios'], ['clock', 'Rotinas'], ['cart', 'Estoque'], ['list', 'Histórico']],
+               stats: [['Doses hoje', '4 de 6'], ['Acabam em 7 dias', '2'], ['Receitas ativas', '3']],
+               rows: [['08:00', 'Losartana', '50 mg', 'Tomada'], ['12:00', 'Vitamina D', '2.000 UI', 'Tomada'], ['20:00', 'Losartana', '50 mg', 'Pendente']],
+               cols: ['Hora', 'Medicamento', 'Dose', 'Situação'] },
+    compras: { label: 'Compras', name: 'Minha Lista de Compras', icon: 'cart', ver: 'V22', sub: 'Entre para acessar a lista da família.',
+               nav: [['list', 'Lista'], ['camera', 'Notas'], ['chart', 'Preços'], ['grid', 'Cadastros'], ['clock', 'Histórico']],
+               stats: [['Itens na lista', '18'], ['Última compra', 'R$ 284,18'], ['Sugestões', '5']],
+               rows: [['Café 500 g', 'Mercearia', 'PAD', 'R$ 21,90'], ['Leite 1 L', 'Laticínios', 'PED', 'R$ 4,79'], ['Banana kg', 'Hortifruti', 'PAD', 'R$ 6,49']],
+               cols: ['Item', 'Categoria', 'Mercado', 'Último preço'] },
+    planner: { label: 'Planner', name: 'Planner Escolar Familiar', icon: 'backpack', ver: 'v2.2.0', sub: 'Provas, conteúdos e rotina de estudos em um só lugar.',
+               nav: [['home', 'Início'], ['list', 'Registros'], ['camera', 'Importar'], ['users', 'Usuários'], ['settings', 'Ajustes']],
+               stats: [['Provas na semana', '3'], ['Trabalhos', '2'], ['Planner', 'Marista']],
+               rows: [['16/12', 'Matemática', 'Prova', 'Frações'], ['17/12', 'Ciências', 'Trabalho', 'Sistema solar'], ['18/12', 'História', 'Prova', 'Brasil Colônia']],
+               cols: ['Data', 'Disciplina', 'Tipo', 'Conteúdo'] },
+    central: { label: 'Central', name: 'Minha Central', icon: 'grid', ver: 'v1.1', sub: 'Seus aplicativos em um só lugar.',
+               nav: [['grid', 'Apps'], ['plus', 'Adicionar'], ['settings', 'Ajustes']],
+               stats: [['Apps ativos', '6'], ['Último acesso', 'Diário'], ['Conta', 'westter']],
+               rows: [['Diário', 'Alimentação', 'Ativo', '/nutri-bio'], ['Estudos', 'Concursos', 'Ativo', '/estudos'], ['MediControl', 'Saúde', 'Ativo', '/MediControl']],
+               cols: ['App', 'Categoria', 'Situação', 'Endereço'] }
+  };
+  let cur = 'nutri', phone = false;
+
+  function login(a) {
+    return `<div class="c-login"><div class="c-login__card">
+      <header class="c-login__head"><span class="c-mark">${I(a.icon)}</span>
+        <h2 class="c-login__title">${esc(a.name)}</h2><p class="c-login__sub">${esc(a.sub)}</p></header>
+      <form class="c-login__body" onsubmit="return false">
+        <div class="c-field"><label class="c-label" for="e">E-mail</label><input class="c-input" id="e" type="email" placeholder="voce@exemplo.com"></div>
+        <div class="c-field"><label class="c-label" for="p">Senha</label><input class="c-input" id="p" type="password" placeholder="Sua senha"></div>
+        <button class="c-btn c-btn--primary c-btn--block" type="button" data-demo="toast">Entrar</button>
+        <div class="c-login__or">ou</div>
+        <button class="c-btn c-btn--secondary c-btn--block" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continuar com Google</button>
+        <div class="c-login__row"><button class="c-btn c-btn--ghost" type="button">Criar conta</button><button class="c-btn c-btn--ghost" type="button">Esqueci a senha</button></div>
+      </form></div></div>`;
+  }
+
+  function shell(a) {
+    const nav = a.nav.map((n, i) => `<button class="c-nav__item" type="button" ${i === 0 ? 'aria-current="page"' : ''}>${I(n[0])}${esc(n[1])}</button>`).join('');
+    const bottom = a.nav.slice(0, 5).map((n, i) => `<button class="c-bottomnav__item" type="button" ${i === 0 ? 'aria-current="page"' : ''}>${I(n[0])}<span>${esc(n[1])}</span></button>`).join('');
+    const stats = a.stats.map(s => `<div class="c-card"><div class="c-stat__label">${esc(s[0])}</div><div class="c-stat__value">${esc(s[1])}</div></div>`).join('');
+    const head = a.cols.map((c, i) => `<th class="${i === 3 ? 'c-num' : ''}">${esc(c)}</th>`).join('');
+    const rows = a.rows.map(r => `<tr>${r.map((v, i) => `<td data-label="${esc(a.cols[i])}" class="${i === 3 ? 'c-num' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('');
+    return `<div class="c-shell">
+      <aside class="c-sidebar"><div class="c-sidebar__brand"><span class="c-mark">${I(a.icon)}</span><div><div class="c-sidebar__name">${esc(a.name)}</div><div class="c-sidebar__ver">${esc(a.ver)}</div></div></div>
+        <nav class="c-nav" aria-label="Menu">${nav}</nav>
+        <div class="c-sidebar__foot"><button class="c-nav__item" type="button" data-demo="theme">${I('moon')}Tema</button><button class="c-nav__item" type="button">${I('logout')}Sair</button></div></aside>
+      <div class="c-main">
+        <header class="c-topbar"><h2 class="c-topbar__title">${esc(a.nav[0][1])}</h2><span class="c-badge">${I('cloud', '')}Nuvem</span>
+          <button class="c-btn c-btn--primary" type="button" data-demo="modal">${I('plus')}<span>Novo</span></button></header>
+        <section class="c-content">
+          <div class="c-grid">${stats}</div>
+          <div class="c-table-wrap"><table class="c-table c-table--cards"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+          <div class="c-card"><h3 class="c-card__title">Componentes</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+              <button class="c-btn c-btn--primary" type="button" data-demo="toast">Salvar</button>
+              <button class="c-btn c-btn--secondary" type="button">Cancelar</button>
+              <button class="c-btn c-btn--ghost" type="button">${I('sparkles')}Analisar com IA</button>
+              <button class="c-btn c-btn--secondary c-btn--icon" type="button" aria-label="Editar">${I('edit')}</button>
+              <button class="c-btn c-btn--danger" type="button" data-demo="confirm">${I('trash')}Excluir</button>
+            </div>
+            <div style="display:grid;gap:8px">
+              <div class="c-note c-note--ok">Sincronizado com a nuvem às 13:20.</div>
+              <div class="c-note c-note--warn">A IA está com alta demanda. Tente de novo em instantes.</div>
+            </div></div>
+        </section>
+      </div>
+      <nav class="c-bottomnav" aria-label="Menu">${bottom}</nav>
+      <button class="c-fab" type="button" aria-label="Novo" data-demo="modal">${I('plus')}</button>
+    </div>`;
+  }
+
+  function toast(frame, msg) {
+    let box = frame.querySelector('.c-toasts');
+    if (!box) { box = document.createElement('div'); box.className = 'c-toasts'; frame.appendChild(box); }
+    if (!phone) { box.style.position = 'absolute'; box.style.bottom = '20px'; }
+    const t = document.createElement('div'); t.className = 'c-toast c-toast--ok'; t.innerHTML = I('check') + '<span>' + esc(msg) + '</span>';
+    box.appendChild(t); setTimeout(() => t.remove(), 2500);
+  }
+  function dialog(title, body, okDanger) {
+    const d = document.createElement('dialog'); d.className = 'c-modal';
+    d.innerHTML = `<div class="c-modal__head"><h2 class="c-modal__title">${esc(title)}</h2></div><div class="c-modal__body">${esc(body)}</div>
+      <div class="c-modal__foot"><button class="c-btn c-btn--secondary" type="button" value="0">Cancelar</button><button class="c-btn ${okDanger ? 'c-btn--danger' : 'c-btn--primary'}" type="button" value="1">${okDanger ? 'Excluir' : 'Salvar'}</button></div>`;
+    d.addEventListener('click', e => { if (e.target.closest('button') || e.target === d) { d.close(); d.remove(); } });
+    document.body.appendChild(d); d.showModal();
+  }
+
+  function render() {
+    const a = APPS[cur];
+    document.documentElement.setAttribute('data-app', cur);
+    document.getElementById('login').innerHTML = login(a);
+    const sh = document.getElementById('shell');
+    sh.classList.toggle('v-phone', phone);
+    if (!phone) { sh.innerHTML = shell(a); sh.querySelectorAll('.c-bottomnav,.c-fab').forEach(s => s.style.display = 'none'); }
+    else {
+      const css = Array.from(document.styleSheets).filter(x => x.ownerNode.tagName === 'STYLE' && !x.ownerNode.hasAttribute('data-demo')).map(x => Array.from(x.cssRules).map(r => r.cssText).join('\n')).join('\n');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      sh.innerHTML = '<iframe title="Celular" style="width:390px;height:760px;border:0;display:block"></iframe>';
+      sh.firstChild.srcdoc = `<!doctype html><html lang="pt-BR" data-app="${cur}" data-theme="${theme}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body class="c-body">${shell(a)}</body></html>`;
+    }
+    document.querySelectorAll('#apps button').forEach(b => b.setAttribute('aria-pressed', b.dataset.app === cur));
+  }
+
+  document.getElementById('apps').innerHTML = Object.keys(APPS).map(k => `<button type="button" data-app="${k}">${esc(APPS[k].label)}</button>`).join('');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.app) { cur = b.dataset.app; render(); }
+    if (b.dataset.theme) { document.documentElement.setAttribute('data-theme', b.dataset.theme); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (phone) render(); }
+    if (b.dataset.view) { phone = b.dataset.view === 'phone'; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }
+    if (b.dataset.demo === 'toast') toast(b.closest('.v-frame') || document.getElementById('shell'), 'Registro salvo.');
+    if (b.dataset.demo === 'modal') dialog('Novo registro', 'Aqui entra o formulário do app, com os mesmos campos e botões da base.');
+    if (b.dataset.demo === 'confirm') dialog('Excluir registro?', 'Esta ação não pode ser desfeita.', true);
+    if (b.dataset.demo === 'theme') { const d = document.documentElement.getAttribute('data-theme') === 'dark'; document.querySelector(`[data-theme="${d ? 'light' : 'dark'}"]`).click(); }
+  });
+  document.documentElement.setAttribute('data-theme', 'light');
+  render();
+})();
+</script>
+</body>
+</html>
