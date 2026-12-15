@@ -1,0 +1,17 @@
+/* Estudos (com as cores brand do app): paleta padrão do Tailwind (o tema escuro deles vem do próprio app.css)
+   e "dark:" seguindo a classe html.dark que o app liga, não só o aparelho. */
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-brand-50: #eff6ff; --color-brand-100: #dbeafe; --color-brand-500: #3b82f6; --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8; --color-brand-850: #1e293b; --color-brand-900: #0f172a;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-gray-200, #e5e7eb); }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  input::placeholder, textarea::placeholder { color: var(--color-gray-400, #9ca3af); }
+}
+@layer utilities {
+  .rounded { border-radius: .25rem; }
+  .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / .05); }
+  .shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); }
+}
