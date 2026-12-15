@@ -1,0 +1,18 @@
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-slate-50: rgb(var(--tw-s50)); --color-slate-100: rgb(var(--tw-s100)); --color-slate-200: rgb(var(--tw-s200));
+  --color-slate-300: rgb(var(--tw-s300)); --color-slate-400: rgb(var(--tw-s400)); --color-slate-500: rgb(var(--tw-s500));
+  --color-slate-600: rgb(var(--tw-s600)); --color-slate-700: rgb(var(--tw-s700)); --color-slate-800: rgb(var(--tw-s800));
+  --color-slate-900: rgb(var(--tw-s900));
+}
+/* Compatibilidade com o Tailwind 3 (o app foi escrito para ele) */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--line, #e5e7eb); }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  input::placeholder, textarea::placeholder { color: var(--ink-3, #9ca3af); }
+}
+@layer utilities {
+  .rounded { border-radius: .25rem; }
+  .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / .05); }
+  .shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); }
+}
