@@ -13,11 +13,11 @@ Publicada no GitHub Pages em `https://westterj.github.io/core/`; cada app carreg
 ## Como um app usa
 ```html
 <html lang="pt-BR" data-app="nutri">
-<link rel="stylesheet" href="https://westterj.github.io/core/css/tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://westterj.github.io/core/css/components.css?v=1.0.0">
+<link rel="stylesheet" href="https://westterj.github.io/core/css/tokens.css?v=1.0.1">
+<link rel="stylesheet" href="https://westterj.github.io/core/css/components.css?v=1.0.1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="https://westterj.github.io/core/js/icons.js?v=1.0.0"></script>
-<script src="https://westterj.github.io/core/js/core.js?v=1.0.0"></script>
+<script src="https://westterj.github.io/core/js/icons.js?v=1.0.1"></script>
+<script src="https://westterj.github.io/core/js/core.js?v=1.0.1"></script>
 <script>
   Core.init({ app: 'nutri', name: 'Diário Nutricional', icon: 'leaf', mount: '#app',
               onSession: user => iniciarApp(user) });
@@ -27,4 +27,5 @@ Destaques: `nutri` verde, `estudos` azul, `medi` verde-azulado, `compras` laranj
 
 ## Versões
 Mudou a base? Suba a versão no `?v=` dos apps e anote aqui.
+- 1.0.1 — color-scheme no tema (caixas de marcar e campos do navegador seguem claro/escuro).
 - 1.0.0 — primeira versão (fase 2 do plano).
