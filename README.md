@@ -27,6 +27,7 @@ Destaques: `nutri` verde, `estudos` azul, `medi` verde-azulado, `compras` laranj
 
 ## Versões
 Mudou a base? Suba a versão no `?v=` dos apps e anote aqui.
+- 1.2.0 — js/dialogs.js: janelas de confirmação e digitação (CoreDialog.confirm/prompt/alert) no lugar de confirm() e prompt() do navegador; estilos .c-dialog em components.css.
 - 1.1.0 — ícones target, ruler, zap, file, utensils, chevronsLeft (menu do Diário).
 - 1.0.1 — color-scheme no tema (caixas de marcar e campos do navegador seguem claro/escuro).
 - 1.0.0 — primeira versão (fase 2 do plano).

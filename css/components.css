@@ -144,6 +144,19 @@ body.c-body {
 .c-modal__title { margin: 0; font-size: var(--fs-lg); font-weight: 700; flex: 1; }
 .c-modal__body { padding: var(--sp-5); color: var(--ink-2); }
 .c-modal__foot { display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5) var(--sp-5); }
+/* 1.2.0: janelas de confirmação e digitação (js/dialogs.js) */
+.c-dialog__msg { margin: 0 0 var(--sp-3); white-space: pre-line; line-height: 1.55; }
+.c-dialog__msg:last-child { margin-bottom: 0; }
+.c-dialog .c-label { display: block; margin-bottom: 6px; }
+.c-dialog .c-input { width: 100%; }
+.c-dialog__erro { margin: 6px 0 0; color: var(--danger-ink); font-size: var(--fs-sm); }
+.c-dialog .c-modal__foot .c-btn { min-width: 112px; }
+/* Blindagem contra estilos genéricos de button dos apps (ex.: button:hover do Planner) */
+.c-dialog .c-modal__foot .c-btn--primary, .c-dialog .c-modal__foot .c-btn--primary:hover:not(:disabled) { background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent, #fff); }
+.c-dialog .c-modal__foot .c-btn--danger, .c-dialog .c-modal__foot .c-btn--danger:hover:not(:disabled) { background: var(--danger); border: 1px solid var(--danger); color: #fff; }
+.c-dialog .c-modal__foot .c-btn--secondary, .c-dialog .c-modal__foot .c-btn--secondary:hover:not(:disabled) { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); }
+.c-dialog .c-modal__foot .c-btn:hover:not(:disabled) { filter: brightness(.94); }
+@media (max-width: 600px) { .c-dialog .c-modal__foot { flex-direction: column-reverse; } .c-dialog .c-modal__foot .c-btn { width: 100%; } }
 @media (max-width: 600px) {
   .c-modal { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: env(safe-area-inset-bottom); }
 }
