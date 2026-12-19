@@ -138,7 +138,7 @@ body.c-body {
 @keyframes c-up { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Modal (usa <dialog>) ---------- */
-.c-modal { border: 0; padding: 0; border-radius: var(--r-lg); width: min(94vw, 480px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
+.c-modal { margin: auto; border: 0; padding: 0; border-radius: var(--r-lg); width: min(94vw, 480px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
 .c-modal::backdrop { background: rgba(8, 15, 28, .55); }
 .c-modal__head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
 .c-modal__title { margin: 0; font-size: var(--fs-lg); font-weight: 700; flex: 1; }
