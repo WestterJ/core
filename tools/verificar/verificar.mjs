@@ -119,6 +119,18 @@ if (versao) {
   }
 }
 
+// 3b) Versão da base comum: os endereços ../core/...?v= devem usar a versão atual (arquivo core/VERSION),
+//     para o navegador baixar a base nova em vez de usar uma cópia guardada.
+const coreVer = fs.existsSync(path.join(core, 'VERSION')) ? fs.readFileSync(path.join(core, 'VERSION'), 'utf8').trim() : null;
+if (coreVer && path.resolve(core) !== path.resolve(app)) {
+  const fontes = [['index.html', idx]].concat(swNome ? [[swNome, fs.readFileSync(path.join(app, swNome), 'utf8')]] : []);
+  for (const [nome, txt] of fontes) {
+    for (const m of txt.matchAll(/\.\.\/core\/([\w\/.-]+)\?v=([\w.]+)/g)) {
+      if (m[2] !== coreVer) aviso(`"../core/${m[1]}" usa ?v=${m[2]}; a base comum está na ${coreVer}.`, nome);
+    }
+  }
+}
+
 // 4) Segredos e caixas do navegador
 for (const f of todos.filter(f => /\.(js|html|json|md)$/.test(f))) {
   const s = fs.readFileSync(f, 'utf8');
