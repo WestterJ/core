@@ -126,7 +126,7 @@ for (const f of todos.filter(f => /\.(js|html|json|md)$/.test(f))) {
   if (/\.(js|html)$/.test(f)) {
     const linhas = s.split('\n');
     linhas.forEach((l, i) => {
-      if (/(^|[^.\w])(confirm|prompt|alert)\s*\(/.test(l) && !/^\s*(\/\/|\*)/.test(l) && !/CoreDialog\.(confirm|prompt|alert)/.test(l))
+      if (/(^|[^.\w])(confirm|prompt|alert)\s*\(\s*[^)\s]/.test(l) && !/^\s*(\/\/|\*)/.test(l) && !/CoreDialog\.(confirm|prompt|alert)/.test(l))
         aviso(`Caixa do navegador (confirm/prompt/alert) na linha ${i + 1}. Prefira CoreDialog.`, rel(f));
     });
   }
