@@ -1,0 +1,12 @@
+# Verificação automática da base comum (sintaxe dos arquivos e referências do demo).
+name: Verificação
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Verificar
+        run: node tools/verificar/verificar.mjs . .
