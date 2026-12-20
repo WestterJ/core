@@ -27,6 +27,7 @@ Destaques: `nutri` verde, `estudos` azul, `medi` verde-azulado, `compras` laranj
 
 ## Versões
 Mudou a base? Suba a versão no `?v=` dos apps e anote aqui.
+- 1.3.1 — --ink-3 mais escuro (#5a697f) para contraste AA (4,5:1) no branco e no fundo cinza.
 - 1.3.0 — arquivo VERSION (versão atual da base; a verificação avisa apps com ?v= diferente) e tools/verificar/verificar.mjs: checagem automática dos apps (sintaxe, arquivos citados, lista offline, versão do cache, segredos, caixas do navegador), rodada pelo GitHub a cada publicação.
 - 1.2.1 — .c-modal com margin:auto (janela centralizada também em apps cujo CSS zera a margem do <dialog>, como o Diário).
 - 1.2.0 — js/dialogs.js: janelas de confirmação e digitação (CoreDialog.confirm/prompt/alert) no lugar de confirm() e prompt() do navegador; estilos .c-dialog em components.css.
